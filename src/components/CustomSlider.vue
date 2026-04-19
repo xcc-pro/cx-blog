@@ -1,255 +1,106 @@
 <template>
   <div class="right slider">
-    <img
-      class="right-logo"
-      src="../assets/userLogo.jpeg"
-      alt=""
-    >
-    <div class="title">夜尽天明</div>
-    <div class="right-content">
-      <!-- <div class="item">
-        <div class="num">123</div>粉丝
-      </div>
-      <div class="item">
-        <div class="num">123</div>文章
-      </div>
-      <div class="item">
-        <div class="num">123</div>字数
-      </div>
-      <div class="item">
-        <div class="num">123</div>收获喜欢
-      </div> -->
-    </div>
-    <div class="tags">
-      <div class="title">标签云</div>
-      <router-link
-        v-for="item in state.list"
-        class="item"
-        :key="item._id"
-        :to="`/articles?tag_id=${item._id}&tag_name=${item.name}&category_id=`"
-      >
-        <span :key="item._id">{{item.name}}</span>
-      </router-link>
-    </div>
-    <div class="introduce">
-      <div class="title">技术以内的 BB</div>
+    <img class="right-logo" src="../assets/userPhoto.jpg" alt="小蔡" />
+    <div class="title">小蔡</div>
+    <div class="subtitle">前端开发工程师</div>
+
+    <div class="card">
+      <div class="card-title">求职信息</div>
       <div class="content">
-        <img
-          style="width:100%;"
-          src="../assets/BiaoChenXuYing.png"
-          alt="全栈修炼"
-        />
+        <p>求职方向：前端开发 / 随时到岗</p>
+        <p>当前城市：佛山 / 广州方向</p>
+        <p>工作年限：2 年前端经验</p>
+        <p>擅长方向：Vue 工程化与业务页面开发</p>
       </div>
     </div>
-    <div class="introduce">
-      <div class="title">开源项目的 BB</div>
+
+    <div class="card tags">
+      <div class="card-title">能力关键词</div>
+      <span v-for="item in state.list" :key="item" class="item">{{ item }}</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">博客定位</div>
       <div class="content">
-        <img
-          style="width:100%;"
-          src="../assets/FrontEndGitHub.png"
-          alt="前端GitHub"
-        />
+        <p>聚焦知识沉淀、项目展示、个人介绍与更轻盈顺滑的视觉体验。</p>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { Params, TagsData } from "../types/index";
-import { defineComponent, reactive, onMounted } from "vue";
-import service from "../utils/https";
-import urls from "../utils/urls";
+import { defineComponent, reactive } from "vue";
 
 export default defineComponent({
   name: "CustomSlider",
-  setup(props, context) {
+  setup() {
     const state = reactive({
-      isLoadEnd: false,
-      isLoading: false,
-      list: [] as Array<any>,
-      total: 0,
-      params: {
-        keyword: "",
-        pageNum: 1,
-        pageSize: 100,
-      } as Params,
-    });
-
-    const handleSearch = async (): Promise<void> => {
-      state.isLoading = true;
-      const data: TagsData = await service.get(urls.getTagList, {
-        params: state.params,
-      });
-      state.isLoading = false;
-
-      state.list = [...state.list, ...data.list];
-      state.total = data.count;
-      state.params.pageNum++;
-      if (state.total === state.list.length) {
-        state.isLoadEnd = true;
-      }
-    };
-
-    onMounted(() => {
-      handleSearch();
+      list: ["Vue 3", "TypeScript", "后台管理", "移动端", "小程序", "组件抽象", "GSAP", "Vanta.js"],
     });
 
     return {
       state,
     };
-  }
+  },
 });
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped lang="less">
 .slider {
-  padding-top: 50px;
-}
-.right {
+  padding-top: 30px;
   text-align: center;
-  .right-logo {
-    width: 130px;
-    border-radius: 50%;
-    animation: mylogo 3s;
-    -moz-animation: mylogo 3s; /* Firefox */
-    -webkit-animation: mylogo 3s; /* Safari and Chrome */
-    -o-animation: mylogo 3s; /* Opera */
-    animation-iteration-count: infinite;
-  }
-  .title {
-    font-size: 25px;
-    font-weight: bold;
-  }
-  .right-content {
-    padding: 10px 0 20px 0;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #eee;
-    .item {
-      display: inline-block;
-      padding: 0 10px;
-      color: #969696;
-      border-right: 1px solid #eee;
-      &:last-child {
-        border-right: none;
-      }
-      .num {
-        color: #333;
-      }
-    }
-  }
-  .introduce {
-    margin-bottom: 10px;
-    border-bottom: 1px solid #eee;
-    .title {
-      font-size: 14px;
-      color: #969696;
-    }
-    .content {
-      color: #333;
-      line-height: 26px;
-      text-align: left;
-      padding: 20px 0;
-    }
-    .footer {
-      padding-bottom: 10px;
-    }
-  }
-  .tags {
-    min-height: 200px;
-    padding: 5px 0 20px 0;
-    margin-bottom: 10px;
-    border-bottom: 1px solid #eee;
-    .title {
-      font-size: 14px;
-      color: #969696;
-    }
-    .item {
-      display: inline-block;
-      cursor: pointer;
-      padding: 5px 10px;
-      border-radius: 5px;
-      background-color: #eee;
-      color: #333;
-      margin: 10px 10px 0 0;
-      text-decoration: none;
-      &:hover {
-        color: #409eff;
-      }
-    }
-  }
-  .classification {
-    padding: 5px 0 20px 0;
-    .title {
-      font-size: 14px;
-      color: #969696;
-    }
-    .item {
-      text-align: center;
-      padding: 10px;
-      border-bottom: 1px solid #eee;
-      color: #666;
-      margin: 10px 10px 0 0;
-    }
-  }
-}
-@keyframes mylogo {
-  0% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
-  25% {
-    transform: rotate(0deg) scale(1, 1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
 }
 
-@-moz-keyframes mylogo {
-  0% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
-  25% {
-    transform: rotate(0deg) scale(1, 1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
+.right-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 14px 30px rgba(123, 174, 212, 0.22);
 }
 
-@-webkit-keyframes mylogo {
-  0% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
-  25% {
-    transform: rotate(0deg) scale(1, 1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
+.title {
+  margin-top: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #355067;
 }
 
-@-o-keyframes mylogo {
-  0% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
-  25% {
-    transform: rotate(0deg) scale(1, 1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: rotate(0deg) scale(0.8, 0.8);
-    opacity: 1;
-  }
+.subtitle {
+  margin-top: 8px;
+  color: #7b93a6;
+}
+
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid rgba(146, 193, 224, 0.26);
+  border-radius: 18px;
+  text-align: left;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.98) 100%);
+  box-shadow: 0 12px 28px rgba(123, 174, 212, 0.1);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #587b97;
+}
+
+.content p {
+  margin: 10px 0 0;
+  line-height: 1.8;
+  color: #5f7180;
+}
+
+.tags .item {
+  display: inline-flex;
+  align-items: center;
+  margin: 10px 8px 0 0;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 246, 231, 0.9) 0%, rgba(200, 227, 245, 0.9) 100%);
+  color: #5d7e96;
 }
 </style>

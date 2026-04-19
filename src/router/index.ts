@@ -1,69 +1,50 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
-import HelloWorld from "../components/HelloWorld.vue";
-import Home from "../views/Home.vue";
 
 const routes: Array<RouteRecordRaw> = [
-    {
-        path: "/",
-        name: "Home",
-        component: Home,
-    },
-    {
-        path: "/helloWorld",
-        name: "HelloWorld",
-        component: HelloWorld,
-    },
-    {
-      path: "/articles",
-      name: "articles",
-      // route level code-splitting
-      // this generates a separate chunk (articles.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () =>
-        import(/* webpackChunkName: "articles" */ "../views/Articles.vue")
-    },
-    {
-      path: "/archive",
-      name: "archive",
-      component: () =>
-        import(/* webpackChunkName: "archive" */ "../views/Archive.vue")
-    },
-    {
-      path: "/timeline",
-      name: "timeline",
-      component: () =>
-        import(/* webpackChunkName: "timeline" */ "../views/Timeline.vue")
-    },
-    {
-      path: "/project",
-      name: "project",
-      component: () =>
-        import(/* webpackChunkName: "project" */ "../views/Project.vue")
-    },
-    {
-      path: "/message",
-      name: "message",
-      component: () =>
-        import(/* webpackChunkName: "message" */ "../views/Message.vue")
-    },
-    {
-      path: "/about",
-      name: "about",
-      component: () =>
-        import(/* webpackChunkName: "about" */ "../views/ArticleDetail.vue")
-    },
-    {
-      path: "/articleDetail",
-      name: "articleDetail",
-      component: () =>
-        import(/* webpackChunkName: "articleDetail" */ "../views/ArticleDetail.vue")
-    }
+  {
+    path: "/",
+    redirect: "/home",
+  },
+  {
+    path: "/home",
+    name: "home",
+    component: () => import("../views/Home.vue"),
+  },
+  {
+    path: "/articles",
+    name: "articles",
+    component: () => import("../views/Articles.vue"),
+  },
+  {
+    path: "/article-create",
+    name: "articleCreate",
+    component: () => import("../views/ArticleCreate.vue"),
+  },
+  {
+    path: "/resume",
+    name: "resume",
+    component: () => import("../views/Resume.vue"),
+  },
+  {
+    path: "/project",
+    name: "project",
+    component: () => import("../views/Project.vue"),
+  },
+  {
+    path: "/skills",
+    name: "skills",
+    component: () => import("../views/Skills.vue"),
+  },
+  {
+    path: "/article-detail",
+    name: "articleDetail",
+    component: () => import("../views/ArticleDetail.vue"),
+  },
 ];
 
 const router = createRouter({
-    // history: createWebHistory(process.env.BASE_URL),
-    history: createWebHistory(import.meta.env.BASE_URL),
-    routes,
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
 });
 
 export default router;

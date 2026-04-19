@@ -1,126 +1,154 @@
+html {
+  scroll-behavior: smooth;
+  --bg-start: #f7f3ea;
+  --bg-end: #f6fbff;
+  --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(249, 252, 255, 0.94) 100%);
+  --surface-soft: rgba(244, 249, 253, 0.96);
+  --line-soft: rgba(126, 190, 223, 0.22);
+  --text-main: #243746;
+  --text-muted: #667886;
+  --text-soft: #8397a8;
+  --primary: #6ba4cb;
+  --primary-strong: #4e90be;
+}
+
 body {
-	padding: 10px;
-	margin: 0;
+  position: relative;
+  padding: 10px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(127, 189, 221, 0.16) 0%, rgba(127, 189, 221, 0) 24%),
+    radial-gradient(circle at 82% 18%, rgba(255, 223, 190, 0.18) 0%, rgba(255, 223, 190, 0) 22%),
+    linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  color: var(--text-muted);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(121, 180, 211, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(121, 180, 211, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(121, 180, 211, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px, 120px 120px, 120px 120px;
+  background-position: center center;
+  opacity: 0.28;
 }
 a {
-	text-decoration: none;
+  text-decoration: none;
+}
+* {
+  box-sizing: border-box;
 }
 .clearfix:before,
 .clearfix:after {
-	display: table;
-	content: '';
+  display: table;
+  content: '';
 }
 .layout {
-	display: flex;
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
 }
 .right {
-	// float: right;
-	width: 350px;
+  width: 320px;
 }
 .left {
-	// float: left;
-	// width: 830px;
-	flex: 1;
-	padding-right: 20px !important;
+  flex: 1;
+  padding-right: 0 !important;
 }
 .clearfix:after {
-	clear: both;
+  clear: both;
 }
 .fl {
-	float: left;
+  float: left;
 }
 .fr {
-	float: right;
+  float: right;
 }
-
-/*对 markdown 样式的补充*/
 pre {
-	display: block;
-	padding: 10px;
-	margin: 0 0 10px;
-	font-size: 14px;
-	line-height: 1.42857143;
-	color: #abb2bf;
-	background: #23241f;
-	word-break: break-all;
-	word-wrap: break-word;
-	overflow: auto;
-	border-radius: 5px;
+  display: block;
+  padding: 10px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.42857143;
+  color: #abb2bf;
+  background: #23241f;
+  word-break: break-all;
+  word-wrap: break-word;
+  overflow: auto;
+  border-radius: 5px;
 }
-
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-	margin-top: 1em;
+  margin-top: 1em;
+  color: var(--text-main);
 }
 strong {
-	font-weight: bold;
+  font-weight: bold;
 }
-
 p > code:not([class]) {
-	padding: 2px 4px;
-	font-size: 90%;
-	color: #c7254e;
-	background-color: #f9f2f4;
-	border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 90%;
+  color: #c7254e;
+  background-color: #f9f2f4;
+  border-radius: 4px;
 }
-
 img {
-	max-width: 100%;
+  max-width: 100%;
 }
 .container {
-	width: 1200px;
-	margin: 0 auto;
-}
-.article-detail {
-	img {
-		/* 图片居中 */
-		display: flex;
-		max-width: 100%;
-		margin: 0 auto;
-	}
-	table {
-		text-align: center;
-		border: 1px solid #eee;
-		margin-bottom: 1.5em;
-	}
-	th,
-	td {
-		// text-align: center;
-		padding: 0.5em;
-	}
-	tr:nth-child(2n) {
-		background: #f7f7f7;
-	}
+  width: 1260px;
+  margin: 0 auto;
 }
 
-.article-detail {
-	font-size: 16px;
-	line-height: 30px;
+::selection {
+  background: rgba(145, 193, 225, 0.26);
+  color: #264052;
 }
-
+.article-detail img {
+  display: flex;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.article-detail table {
+  text-align: center;
+  border: 1px solid #c8e3f5;
+  margin-bottom: 1.5em;
+}
+.article-detail th,
+.article-detail td {
+  padding: 0.5em;
+}
+.article-detail tr:nth-child(2n) {
+  background: #f9fcff;
+}
+.article-detail {
+  font-size: 16px;
+  line-height: 30px;
+}
 .article-detail .desc ul,
 .article-detail .desc ol {
-	color: #333333;
-	margin: 1.5em 0 0 25px;
+  color: #333333;
+  margin: 1.5em 0 0 25px;
 }
-
 .article-detail .desc h1,
 .article-detail .desc h2 {
-	border-bottom: 1px solid #eee;
-	padding-bottom: 10px;
+  border-bottom: 1px solid #c8e3f5;
+  padding-bottom: 10px;
 }
-
 .article-detail .desc a {
-	color: #009a61;
+  color: var(--primary-strong);
 }
-
 .article-detail blockquote {
-	margin: 0 0 1em;
-	background-color: rgb(220, 230, 240);
-	padding: 1em 0 0.5em 0.5em;
-	border-left: 6px solid rgb(181, 204, 226);
+  margin: 0 0 1em;
+  background: linear-gradient(135deg, rgba(255, 246, 231, 0.92) 0%, rgba(200, 227, 245, 0.94) 100%);
+  padding: 1em 0 0.5em 0.5em;
+  border-left: 6px solid var(--primary);
 }

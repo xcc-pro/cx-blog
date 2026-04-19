@@ -2,6 +2,10 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+.corepack
+.npm-cache
+.tmp
+dev-server.log
 *.local
 yarn.lock
 package-lock.json
